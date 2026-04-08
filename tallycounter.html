@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tally Counter</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a5acd, #7b68ee);
+        }
+
+        .container {
+            background: #f5f5f5;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 280px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h3 {
+            letter-spacing: 2px;
+            color: #555;
+        }
+
+        h1 {
+            font-size: 60px;
+            color: #2ecc71;
+            margin: 20px 0;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #e0e0e0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #d1d1d1;
+        }
+
+        .reset {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h3>TALLY COUNTER</h3>
+        <h1 id="count">0</h1>
+
+        <div class="buttons">
+            <button id="minus">- Minus</button>
+            <button id="plus">+ Plus</button>
+        </div>
+
+        <button id="reset" class="reset">⟳ Reset Counter</button>
+    </div>
+
+    <script>
+        let count = 0;
+
+        const countDisplay = document.getElementById("count");
+        const plusBtn = document.getElementById("plus");
+        const minusBtn = document.getElementById("minus");
+        const resetBtn = document.getElementById("reset");
+
+        plusBtn.addEventListener("click", function () {
+            count++;
+            countDisplay.textContent = count;
+        });
+        minusBtn.addEventListener("click", function () {
+            count--;
+            countDisplay.textContent = count;
+        });
+        resetBtn.addEventListener("click", function () {
+            count = 0;
+            countDisplay.textContent = count;
+        });
+    </script>
+
+</body>
+
+</html>

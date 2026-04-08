@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .left {
+            width: 30%;
+            border-right: 2px solid #ddd;
+            padding-right: 20px;
+        }
+
+        .left h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .left p {
+            color: gray;
+        }
+
+        .right {
+            width: 70%;
+            padding-left: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input,
+        select,
+        textarea {
+            border: none;
+            border-bottom: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 15px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .checkbox input {
+            margin-right: 10px;
+        }
+
+        .captcha {
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            width: fit-content;
+        }
+
+        .submit-btn {
+            background: red;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            width: 120px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="left">
+            <h1>Contact Us</h1>
+            <p>Let us know we can help.</p>
+        </div>
+        <div class="right">
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Name">
+                <input type="email" id="email" placeholder="Your Email Address">
+                <select id="inquiry">
+                    <option value="">Type of Inquiry</option>
+                    <option>General</option>
+                    <option>Support</option>
+                    <option>Sales</option>
+                </select>
+                <input type="text" id="company" placeholder="Company">
+                <select id="country">
+                    <option>India</option>
+                    <option>USA</option>
+                    <option>UK</option>
+                </select>
+                <textarea name="message" id="message" placeholder="Your Message"></textarea>
+                <div class="Checkbox">
+                    <input type="checkbox" id="agree">
+                    <label>I agree to the Privacy Policy</label>
+                </div>
+                <div class="captcha">
+                    <input type="checkbox" id="captcha">I'm not a robot
+                </div>
+                <button type="submit" class="submi-btn">SUBMIT</button>
+                <p id="formMsg"></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("contactForm");
+        const msg = document.getElementById("formMsg");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value.trim();
+            let inquiry = document.getElementById("inquiry").value;
+            let message = document.getElementById("message").value.trim();
+            let agree = document.getElementById("agree").checked;
+            let captcha = document.getElementById("captcha").checked;
+
+            if (name === "" || email === "" || inquiry === "" || message === "") {
+                msg.textContent = "Please fill all required fields.";
+                msg.className = "error";
+                return;
+            }
+
+            if (!agree) {
+                msg.textContent = "You must agree to the policy.";
+                msg.className = "error";
+                return;
+            }
+
+            if (!captcha) {
+                msg.textContent = "Please verify captcha.";
+                msg.className = "error";
+                return;
+            }
+
+            msg.textContent = "Form submitted successfully!";
+            msg.className = "success";
+
+            alert("Form submitted successfully!");
+
+            form.reset();
+        });
+
+    </script>
+</body>
+
+</html>
